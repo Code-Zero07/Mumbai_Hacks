@@ -1,14 +1,8 @@
 import React from "react";
 import { useState } from "react";
 import Navbar from "../components/Navbar";
-// import signIn_Pic from'../src/assets/Signin_Pic.svg'
-// import signUp_Pic from'../src/assets/Signup_Pic.svg'
 import './Login.css'
-// import main_logo from'../src/assets/UDYAM_GUJRAT-removebg-preview.jpg'
-// import main_logo from'../src/assets/UDYAM_logo.jpg'
-// import { Link } from 'react-router-dom'
-// import News from "./assets/components/News";
-// import guju from'../src/assets/gujuMap.jpg'
+
 
 function Login() {
   const [signupData, setSignupData] = useState({ name: "", email: "", password: "" });
@@ -73,22 +67,30 @@ function Login() {
     <div className="flex justify-center items-center mt-[10vw] rounded-lg ">
     {/* <div className="container bg-slate-300 relative rounded-[0.8vw] w-[60%] min-h-[50vh] "> */}
     <div className={`container${hasActive ? ' active' : ''}`}>
-      <div className="flex justify-center flex-col form-container sign-in absolute top-0 h-[100%] bg-slate-50 left-0 w-[50%] ">
+      <div className="flex justify-center flex-col form-container sign-in absolute top-0 h-[100%] bg-[#dcc8ae] left-0 w-[50%] ">
             <h2 className="font-bold text-3xl flex justify-center text-black">CREATE ACCOUNT</h2>
             <form onSubmit={handleSignup} className=" flex justify-center flex-col gap-y-[0.3vw] px-[2vw]">
                 <input type="text" placeholder="Name" value={signupData.name} onChange={e => setSignupData({ ...signupData, name: e.target.value })} required />
                 <input type="email" placeholder="Email" value={signupData.email} onChange={e => setSignupData({ ...signupData, email: e.target.value })} required />
                 <input type="password" placeholder="Password" value={signupData.password} onChange={e => setSignupData({ ...signupData, password: e.target.value })} required />
                 <button type="submit" className="mx-32 py-3 bg-[#1E88E5] flex items-center justify-center rounded-[0.8vw] text-white uppercase cursor-pointer hover:bg-[#429ff1]">Sign up</button>
+              <span className="toggle-link" onClick={addClass}>
+                  Already have an account? Sign In
+                </span>
+            
             </form>
       </div>
-        <div className="flex justify-center flex-col form-container sign-up absolute top-0 h-[100%] bg-slate-50 left-0 w-[50%] opacity-0">
+        <div className="flex justify-center flex-col form-container sign-up absolute top-0 h-[100%] bg-[#dcc8ae] left-0 w-[50%] opacity-0">
             <h2 className="font-bold text-3xl flex justify-center text-black">LOGIN</h2>
             {/* <form onSubmit={handleLogin}> */}
             <form className=" flex justify-center flex-col gap-y-[0.3vw] px-[2vw]" >
                 <input type="email" placeholder="Email" value={loginData.email} onChange={e => setLoginData({ ...loginData, email: e.target.value })} required />
                 <input type="password" placeholder="Password" value={loginData.password} onChange={e => setLoginData({ ...loginData, password: e.target.value })} required />
                 <button type="submit" className="mx-32 py-3 bg-[#1E88E5] flex items-center justify-center rounded-[0.8vw] text-white uppercase cursor-pointer hover:bg-[#429ff1]">Login</button>
+              <span className="toggle-link" onClick={removeClass}>
+                  Don't have an account? Sign Up
+                </span>
+            
             </form>
         </div>
         <div className="toggle-container absolute top-0 left-[50%] w-[50%] h-[100%] overflow-hidden">

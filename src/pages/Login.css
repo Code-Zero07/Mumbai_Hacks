@@ -1,17 +1,8 @@
 body{
-    /* background:url("../src/assets/gujuMap.jpg");
-    background-size: contain;
-    backdrop-filter: blur(5px);
-    background-size: 100% 50%;
-    background-position:center;
-    height: 80%;
-    width: 100%;
-    background-repeat: no-repeat; */
     background: #0F0F0F;
 } 
 
 #container .top-nav{ 
-    /* background: linear-gradient(180deg, #1a1a1a, #111, #0d0d0d); */
     box-shadow: 0 2px 12px rgba(255, 215, 0, 0.2);
 }
 
@@ -25,7 +16,7 @@ body{
     width: 60%;
     min-height: 60vh;
     box-shadow: 0 0 20px rgba(218, 165, 32, 0.3), 0 0 40px rgba(184, 134, 11, 0.15);
-    color: #f5f5f5;
+    overflow: hidden;
 }
 
 /* Input fields */
@@ -65,7 +56,7 @@ button:hover {
     transform: translateY(-2px);
 }
 
-/* Transition logic remains unchanged */
+/* Form transitions */
 .form-container {
     transition: all 0.6s ease-in-out;
 }
@@ -76,6 +67,7 @@ button:hover {
 
 .sign-up {
     z-index: 1;
+    opacity: 0;
 }
 
 .container.active .sign-in {
@@ -154,7 +146,6 @@ button:hover {
     color: #e0c98a;
 }
 
-/* Keep structure intact */
 .container.active .toggle-left {
     transform: translateX(0);
 }
@@ -173,4 +164,174 @@ button:hover {
 
 #t1 {
     left: -200%;
+}
+
+/* Toggle link styles */
+.toggle-link {
+    color: #d4af37;
+    cursor: pointer;
+    text-decoration: underline;
+    margin-top: 1rem;
+    text-align: center;
+    display: block;
+}
+
+.toggle-link:hover {
+    color: #ffd700;
+}
+
+/* ---------------- MOBILE RESPONSIVE DESIGN ---------------- */
+
+/* For tablets and smaller laptops */
+@media (max-width: 1024px) {
+  .container {
+    width: 85%;
+    min-height: 70vh;
+    top: 15%;
+  }
+
+  .toggle-container {
+    width: 45%;
+  }
+
+  button {
+    padding: 0.8rem 1.2rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* For tablets (portrait) and mobile */
+@media (max-width: 768px) {
+  .container {
+    width: 90%;
+    position: relative;
+    top: 10%;
+    min-height: auto;
+    margin: 2rem auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+  }
+
+  /* Hide desktop toggle completely on mobile */
+  .toggle-container {
+    display: none;
+  }
+
+  /* Mobile form cards - both visible but positioned for toggle */
+  .form-container {
+    position: relative;
+    width: 100% !important;
+    height: auto;
+    left: 0 !important;
+    background: rgba(30, 25, 20, 0.95);
+    border-radius: 15px;
+    padding: 2rem 1.5rem;
+    margin-bottom: 1rem;
+    border: 1px solid rgba(218, 165, 32, 0.3);
+    box-shadow: 0 0 12px rgba(255, 215, 0, 0.15);
+    opacity: 1 !important;
+    transform: none !important;
+    display: block;
+  }
+
+  /* Show sign-up by default, hide sign-in on mobile */
+  .sign-up {
+    display: block;
+  }
+
+  .sign-in {
+    display: none;
+  }
+
+  /* When active: show sign-in, hide sign-up */
+  .container.active .sign-up {
+    display: none;
+  }
+
+  .container.active .sign-in {
+    display: block;
+  }
+
+  .form-container h2 {
+    font-size: 1.6rem;
+    margin-bottom: 1.5rem;
+    color: #ffd700;
+    text-align: center;
+  }
+
+  .container input {
+    width: 100%;
+    font-size: 1rem;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+  }
+
+  button[type="submit"] {
+    width: 100%;
+    margin-top: 1rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    padding: 12px;
+  }
+
+  /* Toggle link styling for mobile */
+  .toggle-link {
+    font-size: 1rem;
+    margin-top: 1.5rem;
+  }
+}
+
+/* For small mobile devices */
+@media (max-width: 480px) {
+  .container {
+    width: 95%;
+    top: 8%;
+  }
+
+  .form-container {
+    padding: 1.5rem 1rem;
+  }
+
+  .form-container h2 {
+    font-size: 1.4rem;
+  }
+
+  .container input {
+    font-size: 0.9rem;
+    padding: 10px;
+  }
+
+  button[type="submit"] {
+    font-size: 0.9rem;
+    padding: 10px;
+  }
+
+  .toggle-link {
+    font-size: 0.9rem;
+  }
+}
+
+/* For extra small screens */
+@media (max-width: 360px) {
+  .container {
+    width: 98%;
+    top: 5%;
+  }
+
+  .form-container h2 {
+    font-size: 1.2rem;
+  }
+
+  .container input {
+    font-size: 0.85rem;
+  }
+
+  button[type="submit"] {
+    font-size: 0.85rem;
+    padding: 8px;
+  }
 }

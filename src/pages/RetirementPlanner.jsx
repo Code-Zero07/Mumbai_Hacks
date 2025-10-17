@@ -120,7 +120,7 @@ const RetirementPlanner = () => {
 
   return (
     <div className="main-container">
-      <h1 className="page-title">Welcome To Retirement Planner</h1>
+      <h1 className="text-4xl font-bold text-white ml-[35%] mt-5">Welcome To Retirement Planner</h1>
 
       <div className="content">
         <div className="form-section">

@@ -96,7 +96,7 @@ const TaxCalculator = () => {
 
   return (
     <>
-    <h1 className="text-4xl font-bold text-white ml-[35%]">Welcome To Tax Calculator</h1>
+    <h1 className="text-4xl font-bold text-white ml-[35%] mt-5">Welcome To Tax Calculator</h1>
     <div className="tax-app flex justify-center">
       {/* <header>
         <div className="navbar">
@@ -147,8 +147,8 @@ const TaxCalculator = () => {
             </select>
 
             <div className="button_sec">
-              <button onClick={calculateTax}>Calculate</button>
-              <button onClick={resetForm}>Reset</button>
+              <button onClick={calculateTax} className="calc_btn">Calculate</button>
+              <button onClick={resetForm} className="reset_btn">Reset</button>
             </div>
           </div>
         </div>

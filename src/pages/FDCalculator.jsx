@@ -1,10 +1,17 @@
 import React, { useState, useEffect, useRef } from "react";
-import { Chart as ChartJS, ArcElement, Tooltip, Legend } from "chart.js/auto";
+import {
+  Chart as ChartJS,
+  BarElement,
+  CategoryScale,
+  LinearScale,
+  Tooltip,
+  Legend,
+} from "chart.js";
 import "boxicons/css/boxicons.min.css";
 import "./FDCalculator.css";
 
-// Register the required chart.js elements
-ChartJS.register(ArcElement, Tooltip, Legend);
+// Register chart.js elements
+ChartJS.register(BarElement, CategoryScale, LinearScale, Tooltip, Legend);
 
 const FDCalculator = () => {
   const [invested, setInvested] = useState("");
@@ -19,9 +26,7 @@ const FDCalculator = () => {
   // destroy chart when unmounting
   useEffect(() => {
     return () => {
-      if (chartInstance.current) {
-        chartInstance.current.destroy();
-      }
+      if (chartInstance.current) chartInstance.current.destroy();
     };
   }, []);
 
@@ -50,32 +55,63 @@ const FDCalculator = () => {
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
 
-    // clear old chart
-    if (chartInstance.current) {
-      chartInstance.current.destroy();
-    }
+    // destroy old chart
+    if (chartInstance.current) chartInstance.current.destroy();
 
-    // create new chart
+    // horizontal bar chart with contrast colors
     chartInstance.current = new ChartJS(ctx, {
-      type: "pie",
+      type: "bar",
       data: {
         labels: ["Principal", "Interest"],
         datasets: [
           {
-            label: "Investment Breakdown",
-            data: [principal, interest],
-            backgroundColor: ["#4e79a7", "#f28e2b"],
-            borderColor: ["#ffffff"],
-            borderWidth: 2,
+            label: "Investment Breakdown (₹)",
+            data: [principal || 0, interest || 0],
+            backgroundColor: ["#ffcc00", "#00bfff"], // bright gold and blue
+            // borderColor: "#ffffff",
+            borderWidth: 1.5,
+            borderRadius: 6,
           },
         ],
       },
       options: {
+        indexAxis: "y",
         responsive: true,
         maintainAspectRatio: false,
         plugins: {
-          legend: { position: "bottom", labels: { color: "#000" } },
+          legend: { position: "top", labels: { color: "#fff" } },
           tooltip: { enabled: true },
+        },
+        scales: {
+          x: {
+            beginAtZero: true,
+            title: {
+              display: true,
+              text: "Amount (₹)",
+              color: "#fff",
+              font: { size: 14, weight: "bold" },
+            },
+            grid: {
+              color: "rgba(255,255,255,0.2)", // light gridlines
+              drawTicks: true,
+              drawBorder: true,
+            },
+            ticks: { color: "#fff" },
+          },
+          y: {
+            title: {
+              display: true,
+              text: "Category",
+              color: "#fff",
+              font: { size: 14, weight: "bold" },
+            },
+            grid: {
+              color: "rgba(255,255,255,0.2)", // horizontal lines
+              drawTicks: true,
+              drawBorder: true,
+            },
+            ticks: { color: "#fff" },
+          },
         },
       },
     });
@@ -92,11 +128,19 @@ const FDCalculator = () => {
       chartInstance.current.destroy();
       chartInstance.current = null;
     }
+    drawChart(0, 0); // show empty chart with grid
   };
+
+  // initialize empty chart on first render
+  useEffect(() => {
+    drawChart(0, 0);
+  }, []);
 
   return (
     <div className="fd-body">
-      <h1 className="text-white ml-[35vw] text-4xl font-bold">Welcome to FD Calculator</h1>
+      <h1 className="text-white ml-[35vw] text-4xl font-bold mt-5">
+        Welcome to FD Calculator
+      </h1>
 
       <div className="bodytext">
         <div className="container0">
@@ -132,10 +176,10 @@ const FDCalculator = () => {
             </div>
 
             <div className="button_div">
-              <button className="button" onClick={calculate}>
+              <button className="fdcalc_btn" onClick={calculate}>
                 Calculate
               </button>
-              <button className="reset" onClick={reset}>
+              <button className="fdreset_btn" onClick={reset}>
                 Reset
               </button>
             </div>
@@ -165,8 +209,8 @@ const FDCalculator = () => {
             <canvas
               ref={chartRef}
               id="investmentChart"
-              width="400"
-              height="400"
+              width="500"
+              height="500"
               style={{ display: "block", margin: "auto" }}
             ></canvas>
           </div>

@@ -6,43 +6,6 @@ body {
   padding: 0;
 }
 
-/* .navbar {
-  background-color: #0e1422;
-  color: white;
-  display: flex;
-  justify-content: space-between;
-  padding: 15px 40px;
-  align-items: center;
-}
-
-.logo {
-  font-weight: bold;
-  font-size: 22px;
-  color: #fff;
-}
-
-.nav-links {
-  list-style: none;
-  display: flex;
-  gap: 20px;
-}
-
-.nav-links a {
-  text-decoration: none;
-  color: white;
-  transition: 0.3s;
-}
-
-.nav-links a:hover {
-  color: #ffd700;
-} */
-
-.page-title {
-  text-align: center;
-  margin-top: 20px;
-  font-size: 28px;
-  text-shadow: 0 0 20px #ffcc00;
-}
 
 .content {
   display: flex;
@@ -51,7 +14,8 @@ body {
 }
 
 .form-section {
-  background-color: #f4f7fc;
+  /* background-color: #f4f7fc; */
+  background-color: #dcc8ae;
   color: black;
   padding: 30px;
   border-radius: 10px;
@@ -141,4 +105,111 @@ footer {
   padding: 10px;
   color: #fff;
   margin-top: 40px;
+}
+
+/* ---------- RESPONSIVE STYLING ---------- */
+
+@media (max-width: 1200px) {
+  .content {
+    flex-direction: column;
+    align-items: center;
+    margin: 30px 20px;
+  }
+
+  .form-section,
+  .chart-section {
+    width: 80%;
+    margin-bottom: 30px;
+  }
+
+  .form-section h2 {
+    font-size: 20px;
+  }
+
+  .chart-section {
+    padding: 20px;
+  }
+
+  .results {
+    font-size: 16px;
+  }
+
+  .button-group {
+    /* flex-direction: column; */
+    align-items: center;
+    justify-content: space-around;
+    /* gap: 10px; */
+  }
+
+  .calculate-btn,
+  .reset-btn {
+    width: 40%;
+    border-radius: 50px;
+  }
+
+}
+
+@media (max-width: 768px) {
+  .page-title {
+    font-size: 22px;
+    margin-top: 15px;
+  }
+
+  .content {
+    margin: 20px;
+  }
+
+  .form-section,
+  .chart-section {
+    width: 95%;
+    padding: 20px;
+  }
+
+  .form-section input[type="number"],
+  .form-section input[type="text"] {
+    font-size: 14px;
+    padding: 8px;
+  }
+
+
+  .chart-section {
+    padding: 15px;
+  }
+
+  .results {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-title {
+    font-size: 20px;
+  }
+
+  .form-section h2 {
+    font-size: 18px;
+  }
+
+  .results p {
+    font-size: 14px;
+  }
+
+  .button-group {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .calculate-btn,
+  .reset-btn {
+    width: 100%;
+  }
+
+  .progress-bar {
+    height: 15px;
+  }
+
+  footer {
+    font-size: 12px;
+    padding: 8px;
+  }
 }
